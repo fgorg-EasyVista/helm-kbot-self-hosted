@@ -82,7 +82,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.ingress.labels | object | `{}` |  |
 | apiAuthAntivirus.ingress.path | string | `"/"` |  |
 | apiAuthAntivirus.ingress.pathType | string | `"Prefix"` |  |
-| apiAuthAntivirus.ingress.tls.secretName | string | `""` |  |
+| apiAuthAntivirus.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-auth-antivirus-prod-cert |
 | apiAuthAntivirus.podExtraAnnotations | object | `{}` |  |
 | apiAuthAntivirus.podExtraLabels | object | `{}` |  |
 | apiAuthAntivirus.resources.limits.cpu | string | `"800m"` |  |
@@ -109,6 +109,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthentication.ingress.host | string | `""` | Older name of ingress.hostname, used when hostname is empty |
 | apiAuthentication.ingress.hostname | string | `""` | Host of the Ingress; no Ingress is rendered when both are empty |
 | apiAuthentication.ingress.ingressClassName | string | `""` |  |
+| apiAuthentication.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-authentication-prod-cert |
 | apiAuthentication.podExtraAnnotations | object | `{}` |  |
 | apiAuthentication.podExtraLabels | object | `{}` |  |
 | apiAuthentication.postgres.dbName | string | `""` |  |
@@ -144,7 +145,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.ingress.labels | object | `{}` |  |
 | apiAuthPdfConverter.ingress.path | string | `"/"` |  |
 | apiAuthPdfConverter.ingress.pathType | string | `"Prefix"` |  |
-| apiAuthPdfConverter.ingress.tls.secretName | string | `""` |  |
+| apiAuthPdfConverter.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-auth-pdf-converter-prod-cert |
 | apiAuthPdfConverter.podExtraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.podExtraLabels | object | `{}` |  |
 | apiAuthPdfConverter.pvc.enabled | bool | `true` |  |
@@ -177,6 +178,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.ingress.enabled | bool | `true` |  |
 | apiFiles.ingress.host | string | `""` | Older name of ingress.hostname, used when hostname is empty |
 | apiFiles.ingress.hostname | string | `""` | Host of the Ingress; no Ingress is rendered when both are empty |
+| apiFiles.ingress.ingressClassName | string | `""` |  |
+| apiFiles.ingress.labels | object | `{}` |  |
+| apiFiles.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-files-prod-cert |
 | apiFiles.podExtraAnnotations | object | `{}` |  |
 | apiFiles.podExtraLabels | object | `{}` |  |
 | apiFiles.postgres.dbName | string | `""` |  |
@@ -246,7 +250,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.ingress.labels | object | `{}` |  |
 | apiOauth2Proxy.ingress.path | string | `"/"` |  |
 | apiOauth2Proxy.ingress.pathType | string | `"Prefix"` |  |
-| apiOauth2Proxy.ingress.tls.secretName | string | `""` |  |
+| apiOauth2Proxy.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-oauth2-proxy-prod-cert |
 | apiOauth2Proxy.podExtraAnnotations | object | `{}` |  |
 | apiOauth2Proxy.podExtraLabels | object | `{}` |  |
 | apiOauth2Proxy.resources.limits.cpu | string | `"75m"` |  |

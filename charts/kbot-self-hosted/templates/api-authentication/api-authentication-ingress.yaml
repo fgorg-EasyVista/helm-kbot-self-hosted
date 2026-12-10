@@ -35,6 +35,6 @@ spec:
   tls:
     - hosts:
       - {{ tpl $hostname $ }}
-      secretName: tls-api-authentication-prod-cert
+      secretName: {{ dig "tls" "secretName" "" .Values.apiAuthentication.ingress | default "tls-api-authentication-prod-cert" }}
 {{- end }}
 {{- end }}
