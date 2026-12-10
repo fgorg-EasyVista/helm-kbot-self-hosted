@@ -45,6 +45,9 @@ apiAuthAntivirus:
       memory: "300Mi"
   service:
     annotations: {}
+  # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
+  # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
+  strategy: {}
   tenantServiceUrl: ""
 apiAuthPdfConverter:
   autoscaling:
@@ -78,6 +81,8 @@ apiAuthPdfConverter:
   pvc:
     enabled: true
     name: api-auth-pdf-converter-data
+    # Empty means [ReadWriteMany]
+    accessModes: []
     size: 5Gi
     storageClassName: ""
   resources:
@@ -89,6 +94,9 @@ apiAuthPdfConverter:
       memory: 300Mi
   service:
     annotations: {}
+  # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
+  # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
+  strategy: {}
   # URL of api-authentication. Falls back to apiAuthAntivirus.tenantServiceUrl when empty.
   tenantServiceUrl: ""
 apiAuthentication:
@@ -133,6 +141,9 @@ apiAuthentication:
       memory: 75Mi
   service:
     annotations: {}
+  # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
+  # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
+  strategy: {}
 apiFiles:
   autoscaling:
     enabled: true
@@ -176,6 +187,8 @@ apiFiles:
   pvc:
     enabled: true
     name: files-data-storage
+    # Empty means [ReadWriteMany]
+    accessModes: []
     size: 10Gi
     storageClassName: ""
   resources:
@@ -187,6 +200,9 @@ apiFiles:
       memory: 250Mi
   service:
     annotations: {}
+  # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
+  # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
+  strategy: {}
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
   tenantServiceUrl: ""
 apiGotenberg:
@@ -227,6 +243,9 @@ apiGotenberg:
       memory: 400Mi
   service:
     annotations: {}
+  # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
+  # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
+  strategy: {}
 apiOauth2Proxy:
   autoscaling:
     enabled: true
@@ -263,5 +282,8 @@ apiOauth2Proxy:
       memory: 100Mi
   service:
     annotations: {}
+  # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
+  # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
+  strategy: {}
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
   tenantServiceUrl: ""

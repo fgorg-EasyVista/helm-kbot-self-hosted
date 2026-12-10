@@ -21,10 +21,14 @@ spec:
   minReadySeconds: 15
   progressDeadlineSeconds: 300
   strategy:
+    {{- if .Values.apiFiles.strategy }}
+    {{- toYaml .Values.apiFiles.strategy | nindent 4 }}
+    {{- else }}
     type: RollingUpdate
     rollingUpdate:
       maxSurge: 1
       maxUnavailable: 0
+    {{- end }}
   template:
     metadata:
       {{- with .Values.apiFiles.podExtraAnnotations }}

@@ -90,6 +90,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthAntivirus.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthAntivirus.service.annotations | object | `{}` |  |
+| apiAuthAntivirus.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiAuthAntivirus.tenantServiceUrl | string | `""` |  |
 
 ## Values - apiAuthentication
@@ -123,6 +124,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthentication.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthentication.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthentication.service.annotations | object | `{}` |  |
+| apiAuthentication.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 
 ## Values - apiAuthPdfConverter
 | Key | Type | Default | Description |
@@ -148,6 +150,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-auth-pdf-converter-prod-cert |
 | apiAuthPdfConverter.podExtraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.podExtraLabels | object | `{}` |  |
+| apiAuthPdfConverter.pvc.accessModes | list | `[]` | Access modes of the volume; empty means [ReadWriteMany] |
 | apiAuthPdfConverter.pvc.enabled | bool | `true` |  |
 | apiAuthPdfConverter.pvc.name | string | `"api-auth-pdf-converter-data"` |  |
 | apiAuthPdfConverter.pvc.size | string | `"5Gi"` |  |
@@ -157,6 +160,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthPdfConverter.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthPdfConverter.service.annotations | object | `{}` |  |
+| apiAuthPdfConverter.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiAuthPdfConverter.tenantServiceUrl | string | `""` | URL of api-authentication; falls back to apiAuthAntivirus.tenantServiceUrl |
 
 ## Values - apiFiles
@@ -189,6 +193,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.postgres.password.secretName | string | `""` |  |
 | apiFiles.postgres.port | string | `""` | Empty fields of apiFiles.postgres fall back to apiAuthentication.postgres |
 | apiFiles.postgres.user | string | `""` |  |
+| apiFiles.pvc.accessModes | list | `[]` | Access modes of the volume; empty means [ReadWriteMany] |
 | apiFiles.pvc.enabled | bool | `true` |  |
 | apiFiles.pvc.name | string | `"files-data-storage"` |  |
 | apiFiles.pvc.size | string | `"10Gi"` |  |
@@ -198,6 +203,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.resources.requests.cpu | string | `"25m"` |  |
 | apiFiles.resources.requests.memory | string | `"250Mi"` |  |
 | apiFiles.service.annotations | object | `{}` |  |
+| apiFiles.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiFiles.tenantServiceUrl | string | `""` | URL of api-authentication |
 
 ## Values - apiGotenberg
@@ -229,6 +235,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiGotenberg.resources.requests.cpu | string | `"200m"` |  |
 | apiGotenberg.resources.requests.memory | string | `"400Mi"` |  |
 | apiGotenberg.service.annotations | object | `{}` |  |
+| apiGotenberg.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 
 ## Values - apiOauth2Proxy
 | Key | Type | Default | Description |
@@ -258,4 +265,5 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.resources.requests.cpu | string | `"25m"` |  |
 | apiOauth2Proxy.resources.requests.memory | string | `"100Mi"` |  |
 | apiOauth2Proxy.service.annotations | object | `{}` |  |
+| apiOauth2Proxy.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiOauth2Proxy.tenantServiceUrl | string | `""` | URL of api-authentication |

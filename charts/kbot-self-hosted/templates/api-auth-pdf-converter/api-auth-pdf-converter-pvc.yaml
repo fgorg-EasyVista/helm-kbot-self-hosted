@@ -8,7 +8,11 @@ metadata:
   namespace: {{ .Values.global.namespace }}
 spec:
   accessModes:
+    {{- if .Values.apiAuthPdfConverter.pvc.accessModes }}
+    {{- toYaml .Values.apiAuthPdfConverter.pvc.accessModes | nindent 4 }}
+    {{- else }}
     - ReadWriteMany
+    {{- end }}
   resources:
     requests:
       storage: {{ .Values.apiAuthPdfConverter.pvc.size }}
