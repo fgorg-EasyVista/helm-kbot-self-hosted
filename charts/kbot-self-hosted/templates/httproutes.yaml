@@ -1,0 +1,67 @@
+{{- /*
+Gateway API HTTPRoutes, one per enabled service that sets httpRoute.enabled.
+An alternative to the Ingress objects for clusters that run a Gateway API
+implementation (Envoy Gateway, Istio, Cilium, ...). TLS is terminated by the
+Gateway named in parentRefs, so the route carries no certificate.
+Hostnames default to the service's ingress hostname.
+*/}}
+{{- $services := dict
+  "api-authentication" .Values.apiAuthentication
+  "api-files" .Values.apiFiles
+  "api-auth-antivirus" .Values.apiAuthAntivirus
+  "api-auth-pdf-converter" .Values.apiAuthPdfConverter
+  "api-oauth2-proxy" .Values.apiOauth2Proxy }}
+{{- range $name, $svc := $services }}
+{{- $route := $svc.httpRoute | default dict }}
+{{- if and $svc.enabled $route.enabled }}
+{{- if not $route.parentRefs }}
+{{- fail (printf "%s.httpRoute.parentRefs must name at least one Gateway" $name) }}
+{{- end }}
+{{- $ingress := $svc.ingress | default dict }}
+{{- $hostnames := $route.hostnames }}
+{{- if not $hostnames }}
+{{- with ($ingress.hostname | default $ingress.host) }}
+{{- $hostnames = list (tpl . $) }}
+{{- end }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $name }}
+  namespace: {{ $.Values.global.namespace }}
+  labels:
+    app: {{ $name }}
+    {{- with $route.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with $route.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    {{- toYaml $route.parentRefs | nindent 4 }}
+  {{- with $hostnames }}
+  hostnames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- if eq $name "api-files" }}
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /storage
+      backendRefs:
+        - name: api-files
+          port: 80
+    {{- end }}
+    - matches:
+        - path:
+            type: PathPrefix
+            value: {{ $ingress.path | default "/" }}
+      backendRefs:
+        - name: {{ $name }}
+          port: 5000
+{{- end }}
+{{- end }}

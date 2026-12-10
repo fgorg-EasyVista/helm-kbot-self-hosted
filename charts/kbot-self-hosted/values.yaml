@@ -72,6 +72,16 @@ apiAuthAntivirus:
     # Set either minAvailable or maxUnavailable; minAvailable wins when set.
     minAvailable: ""
     maxUnavailable: 1
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
   tenantServiceUrl: ""
 apiAuthPdfConverter:
   autoscaling:
@@ -136,6 +146,16 @@ apiAuthPdfConverter:
     # Set either minAvailable or maxUnavailable; minAvailable wins when set.
     minAvailable: ""
     maxUnavailable: 1
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
   # URL of api-authentication. Falls back to apiAuthAntivirus.tenantServiceUrl when empty.
   tenantServiceUrl: ""
 apiAuthentication:
@@ -198,6 +218,16 @@ apiAuthentication:
     # Set either minAvailable or maxUnavailable; minAvailable wins when set.
     minAvailable: ""
     maxUnavailable: 1
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
 apiFiles:
   autoscaling:
     enabled: true
@@ -272,6 +302,16 @@ apiFiles:
     # Set either minAvailable or maxUnavailable; minAvailable wins when set.
     minAvailable: ""
     maxUnavailable: 1
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
   # securityContext of the storage-nginx-redirect sidecar. Empty renders none.
   nginxSecurityContext: {}
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
@@ -386,5 +426,15 @@ apiOauth2Proxy:
     # Set either minAvailable or maxUnavailable; minAvailable wins when set.
     minAvailable: ""
     maxUnavailable: 1
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
   tenantServiceUrl: ""

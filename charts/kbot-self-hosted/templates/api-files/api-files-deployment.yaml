@@ -70,7 +70,7 @@ spec:
           - name: FILEMANAGER_STORAGE
             value: storage
           - name: FILEMANAGER_URI_BASE
-            {{- $hostname := .Values.apiFiles.ingress.hostname | default .Values.apiFiles.ingress.host }}
+            {{- $hostname := .Values.apiFiles.ingress.hostname | default .Values.apiFiles.ingress.host | default (first (dig "hostnames" (list "") (.Values.apiFiles.httpRoute | default dict) | default (list ""))) }}
             value: {{ if $hostname }}https://{{ $hostname }}{{ else }}https://api-files-helm.dev.konverso.ai{{ end }}
           - name: LOG_LEVEL
             value: {{ .Values.global.logLevel | default "warning" | quote }}
