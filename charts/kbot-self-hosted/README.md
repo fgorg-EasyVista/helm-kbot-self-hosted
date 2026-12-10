@@ -135,6 +135,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.enabled | bool | `true` |  |
 | apiAuthPdfConverter.extraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.extraLabels | object | `{}` |  |
+| apiAuthPdfConverter.gotenbergServiceHost | string | `""` | Gotenberg URL without port; empty means the api-gotenberg Service in global.namespace |
 | apiAuthPdfConverter.image.tag | string | `"35a2731b"` |  |
 | apiAuthPdfConverter.ingress.annotations | object | `{}` |  |
 | apiAuthPdfConverter.ingress.enabled | bool | `true` |  |
