@@ -57,6 +57,8 @@ apiAuthPdfConverter:
   enabled: true
   extraAnnotations: {}
   extraLabels: {}
+  # Gotenberg URL without port. Empty means the api-gotenberg Service in global.namespace.
+  gotenbergServiceHost: ""
   image:
     tag: v2026.10.3
   ingress:
