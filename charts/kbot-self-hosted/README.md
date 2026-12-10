@@ -154,6 +154,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthPdfConverter.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthPdfConverter.service.annotations | object | `{}` |  |
+| apiAuthPdfConverter.tenantServiceUrl | string | `""` | URL of api-authentication; falls back to apiAuthAntivirus.tenantServiceUrl |
 
 ## Values - apiFiles
 | Key | Type | Default | Description |
@@ -190,6 +191,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.resources.requests.cpu | string | `"25m"` |  |
 | apiFiles.resources.requests.memory | string | `"250Mi"` |  |
 | apiFiles.service.annotations | object | `{}` |  |
+| apiFiles.tenantServiceUrl | string | `""` | URL of api-authentication |
 
 ## Values - apiGotenberg
 | Key | Type | Default | Description |
@@ -249,3 +251,4 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.resources.requests.cpu | string | `"25m"` |  |
 | apiOauth2Proxy.resources.requests.memory | string | `"100Mi"` |  |
 | apiOauth2Proxy.service.annotations | object | `{}` |  |
+| apiOauth2Proxy.tenantServiceUrl | string | `""` | URL of api-authentication |
