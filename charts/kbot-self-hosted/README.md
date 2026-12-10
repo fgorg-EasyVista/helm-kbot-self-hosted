@@ -179,7 +179,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.postgres.host | string | `""` |  |
 | apiFiles.postgres.password.secretKey | string | `""` |  |
 | apiFiles.postgres.password.secretName | string | `""` |  |
-| apiFiles.postgres.port | string | `"5432"` |  |
+| apiFiles.postgres.port | string | `""` | Empty fields of apiFiles.postgres fall back to apiAuthentication.postgres |
 | apiFiles.postgres.user | string | `""` |  |
 | apiFiles.pvc.enabled | bool | `true` |  |
 | apiFiles.pvc.name | string | `"files-data-storage"` |  |
