@@ -59,6 +59,10 @@ spec:
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with include "kbot.serviceAccountName" . }}
+      serviceAccountName: {{ . }}
+      automountServiceAccountToken: {{ dig "automountServiceAccountToken" false $.Values.global.serviceAccount }}
+      {{- end }}
       containers:
         - args:
           {{- range .Values.apiGotenberg.args }}

@@ -55,6 +55,10 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with include "kbot.serviceAccountName" . }}
+      serviceAccountName: {{ . }}
+      automountServiceAccountToken: {{ dig "automountServiceAccountToken" false $.Values.global.serviceAccount }}
+      {{- end }}
       containers:
         - env:
           - name: APP_ENV

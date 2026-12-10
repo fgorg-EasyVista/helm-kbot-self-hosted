@@ -1,0 +1,30 @@
+{{- /* One PodDisruptionBudget per enabled service that sets podDisruptionBudget.enabled */}}
+{{- $services := dict
+  "api-authentication" .Values.apiAuthentication
+  "api-files" .Values.apiFiles
+  "api-auth-antivirus" .Values.apiAuthAntivirus
+  "api-auth-pdf-converter" .Values.apiAuthPdfConverter
+  "api-gotenberg" .Values.apiGotenberg
+  "api-oauth2-proxy" .Values.apiOauth2Proxy }}
+{{- range $name, $svc := $services }}
+{{- $pdb := $svc.podDisruptionBudget | default dict }}
+{{- if and $svc.enabled $pdb.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  namespace: {{ $.Values.global.namespace }}
+  labels:
+    app: {{ $name }}
+spec:
+  {{- if not (eq (toString (dig "minAvailable" "" $pdb)) "") }}
+  minAvailable: {{ $pdb.minAvailable }}
+  {{- else }}
+  maxUnavailable: {{ dig "maxUnavailable" 1 $pdb }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ $name }}
+{{- end }}
+{{- end }}

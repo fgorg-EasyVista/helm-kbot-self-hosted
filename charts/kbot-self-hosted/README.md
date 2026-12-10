@@ -61,6 +61,10 @@ For more information, please refer to the [kbot official docs](https://support.k
 | global.imageRegistry | string | `"konversoai.azurecr.io"` |  |
 | global.logLevel | string | `"warning"` |  |
 | global.namespace | string | `"kbot"` |  |
+| global.serviceAccount.annotations | object | `{}` |  |
+| global.serviceAccount.automountServiceAccountToken | bool | `false` | Applies when a ServiceAccount is created or named |
+| global.serviceAccount.create | bool | `false` | Create a ServiceAccount for all pods |
+| global.serviceAccount.name | string | `""` | ServiceAccount to create or use; empty with create true means kbot-self-hosted, empty with create false keeps the default ServiceAccount |
 
 ## Values - apiAuthAntivirus
 | Key | Type | Default | Description |
@@ -84,6 +88,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.ingress.pathType | string | `"Prefix"` |  |
 | apiAuthAntivirus.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-auth-antivirus-prod-cert |
 | apiAuthAntivirus.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
+| apiAuthAntivirus.podDisruptionBudget.enabled | bool | `false` | Only useful with more than one replica |
+| apiAuthAntivirus.podDisruptionBudget.maxUnavailable | int | `1` |  |
+| apiAuthAntivirus.podDisruptionBudget.minAvailable | string | `""` | Wins over maxUnavailable when set |
 | apiAuthAntivirus.podExtraAnnotations | object | `{}` |  |
 | apiAuthAntivirus.podExtraLabels | object | `{}` |  |
 | apiAuthAntivirus.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
@@ -117,6 +124,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthentication.ingress.ingressClassName | string | `""` |  |
 | apiAuthentication.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-authentication-prod-cert |
 | apiAuthentication.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
+| apiAuthentication.podDisruptionBudget.enabled | bool | `false` | Only useful with more than one replica |
+| apiAuthentication.podDisruptionBudget.maxUnavailable | int | `1` |  |
+| apiAuthentication.podDisruptionBudget.minAvailable | string | `""` | Wins over maxUnavailable when set |
 | apiAuthentication.podExtraAnnotations | object | `{}` |  |
 | apiAuthentication.podExtraLabels | object | `{}` |  |
 | apiAuthentication.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
@@ -159,6 +169,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.ingress.pathType | string | `"Prefix"` |  |
 | apiAuthPdfConverter.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-auth-pdf-converter-prod-cert |
 | apiAuthPdfConverter.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
+| apiAuthPdfConverter.podDisruptionBudget.enabled | bool | `false` | Only useful with more than one replica |
+| apiAuthPdfConverter.podDisruptionBudget.maxUnavailable | int | `1` |  |
+| apiAuthPdfConverter.podDisruptionBudget.minAvailable | string | `""` | Wins over maxUnavailable when set |
 | apiAuthPdfConverter.podExtraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.podExtraLabels | object | `{}` |  |
 | apiAuthPdfConverter.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
@@ -202,6 +215,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-files-prod-cert |
 | apiFiles.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
 | apiFiles.nginxSecurityContext | object | `{}` | securityContext of the storage-nginx-redirect sidecar; empty renders none |
+| apiFiles.podDisruptionBudget.enabled | bool | `false` | Only useful with more than one replica |
+| apiFiles.podDisruptionBudget.maxUnavailable | int | `1` |  |
+| apiFiles.podDisruptionBudget.minAvailable | string | `""` | Wins over maxUnavailable when set |
 | apiFiles.podExtraAnnotations | object | `{}` |  |
 | apiFiles.podExtraLabels | object | `{}` |  |
 | apiFiles.podSecurityContext | object | `{}` | Pod securityContext; empty keeps fsGroup 1000 |
@@ -250,6 +266,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiGotenberg.extraLabels | object | `{}` |  |
 | apiGotenberg.image.tag | float | `8.21` |  |
 | apiGotenberg.livenessProbe | object | `{}` | Empty keeps the built-in httpGet /health probe |
+| apiGotenberg.podDisruptionBudget.enabled | bool | `false` | Only useful with more than one replica |
+| apiGotenberg.podDisruptionBudget.maxUnavailable | int | `1` |  |
+| apiGotenberg.podDisruptionBudget.minAvailable | string | `""` | Wins over maxUnavailable when set |
 | apiGotenberg.podExtraAnnotations | object | `{}` |  |
 | apiGotenberg.podExtraLabels | object | `{}` |  |
 | apiGotenberg.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
@@ -285,6 +304,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.ingress.pathType | string | `"Prefix"` |  |
 | apiOauth2Proxy.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-oauth2-proxy-prod-cert |
 | apiOauth2Proxy.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
+| apiOauth2Proxy.podDisruptionBudget.enabled | bool | `false` | Only useful with more than one replica |
+| apiOauth2Proxy.podDisruptionBudget.maxUnavailable | int | `1` |  |
+| apiOauth2Proxy.podDisruptionBudget.minAvailable | string | `""` | Wins over maxUnavailable when set |
 | apiOauth2Proxy.podExtraAnnotations | object | `{}` |  |
 | apiOauth2Proxy.podExtraLabels | object | `{}` |  |
 | apiOauth2Proxy.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |

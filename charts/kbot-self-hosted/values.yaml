@@ -8,6 +8,15 @@ global:
   imagePullSecrets: []
   # imagePullSecrets:
   #   - name: image-pull-secret
+  # ServiceAccount for all pods. With create false and an empty name the pods use
+  # the namespace's default ServiceAccount, as before.
+  serviceAccount:
+    create: false
+    # Name to create, or of an existing ServiceAccount. Empty with create true means kbot-self-hosted.
+    name: ""
+    annotations: {}
+    # None of the services calls the Kubernetes API.
+    automountServiceAccountToken: false
 apiAuthAntivirus:
   autoscaling:
     enabled: true
@@ -56,6 +65,13 @@ apiAuthAntivirus:
   securityContext: {}
   # Pod securityContext. Empty renders none.
   podSecurityContext: {}
+  # PodDisruptionBudget. Only useful with more than one replica: at one replica
+  # maxUnavailable 0 blocks node drains and maxUnavailable 1 protects nothing.
+  podDisruptionBudget:
+    enabled: false
+    # Set either minAvailable or maxUnavailable; minAvailable wins when set.
+    minAvailable: ""
+    maxUnavailable: 1
   tenantServiceUrl: ""
 apiAuthPdfConverter:
   autoscaling:
@@ -113,6 +129,13 @@ apiAuthPdfConverter:
   securityContext: {}
   # Pod securityContext. Empty renders none.
   podSecurityContext: {}
+  # PodDisruptionBudget. Only useful with more than one replica: at one replica
+  # maxUnavailable 0 blocks node drains and maxUnavailable 1 protects nothing.
+  podDisruptionBudget:
+    enabled: false
+    # Set either minAvailable or maxUnavailable; minAvailable wins when set.
+    minAvailable: ""
+    maxUnavailable: 1
   # URL of api-authentication. Falls back to apiAuthAntivirus.tenantServiceUrl when empty.
   tenantServiceUrl: ""
 apiAuthentication:
@@ -168,6 +191,13 @@ apiAuthentication:
   securityContext: {}
   # Pod securityContext. Empty renders none.
   podSecurityContext: {}
+  # PodDisruptionBudget. Only useful with more than one replica: at one replica
+  # maxUnavailable 0 blocks node drains and maxUnavailable 1 protects nothing.
+  podDisruptionBudget:
+    enabled: false
+    # Set either minAvailable or maxUnavailable; minAvailable wins when set.
+    minAvailable: ""
+    maxUnavailable: 1
 apiFiles:
   autoscaling:
     enabled: true
@@ -235,6 +265,13 @@ apiFiles:
   securityContext: {}
   # Pod securityContext. Empty keeps fsGroup 1000.
   podSecurityContext: {}
+  # PodDisruptionBudget. Only useful with more than one replica: at one replica
+  # maxUnavailable 0 blocks node drains and maxUnavailable 1 protects nothing.
+  podDisruptionBudget:
+    enabled: false
+    # Set either minAvailable or maxUnavailable; minAvailable wins when set.
+    minAvailable: ""
+    maxUnavailable: 1
   # securityContext of the storage-nginx-redirect sidecar. Empty renders none.
   nginxSecurityContext: {}
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
@@ -288,6 +325,13 @@ apiGotenberg:
   securityContext: {}
   # Pod securityContext. Empty renders none.
   podSecurityContext: {}
+  # PodDisruptionBudget. Only useful with more than one replica: at one replica
+  # maxUnavailable 0 blocks node drains and maxUnavailable 1 protects nothing.
+  podDisruptionBudget:
+    enabled: false
+    # Set either minAvailable or maxUnavailable; minAvailable wins when set.
+    minAvailable: ""
+    maxUnavailable: 1
 apiOauth2Proxy:
   autoscaling:
     enabled: true
@@ -335,5 +379,12 @@ apiOauth2Proxy:
   securityContext: {}
   # Pod securityContext. Empty renders none.
   podSecurityContext: {}
+  # PodDisruptionBudget. Only useful with more than one replica: at one replica
+  # maxUnavailable 0 blocks node drains and maxUnavailable 1 protects nothing.
+  podDisruptionBudget:
+    enabled: false
+    # Set either minAvailable or maxUnavailable; minAvailable wins when set.
+    minAvailable: ""
+    maxUnavailable: 1
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
   tenantServiceUrl: ""
