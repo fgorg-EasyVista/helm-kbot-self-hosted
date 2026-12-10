@@ -55,6 +55,10 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with .Values.apiGotenberg.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - args:
           {{- range .Values.apiGotenberg.args }}
@@ -68,6 +72,10 @@ spec:
             - name: http
               containerPort: 3000
               protocol: TCP
+          {{- if .Values.apiGotenberg.livenessProbe }}
+          livenessProbe:
+            {{- toYaml .Values.apiGotenberg.livenessProbe | nindent 12 }}
+          {{- else }}
           livenessProbe:
             httpGet:
               path: /health
@@ -75,6 +83,11 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
             failureThreshold: 3
+          {{- end }}
+          {{- if .Values.apiGotenberg.readinessProbe }}
+          readinessProbe:
+            {{- toYaml .Values.apiGotenberg.readinessProbe | nindent 12 }}
+          {{- else }}
           readinessProbe:
             httpGet:
               path: /health
@@ -82,8 +95,18 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
             failureThreshold: 3
+          {{- end }}
+          {{- with .Values.apiGotenberg.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if .Values.apiGotenberg.securityContext }}
+          securityContext:
+            {{- toYaml .Values.apiGotenberg.securityContext | nindent 12 }}
+          {{- else }}
           securityContext:
             privileged: false
             runAsUser: 1001
+          {{- end }}
 {{- end }}
 

@@ -55,6 +55,10 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with .Values.apiOauth2Proxy.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - env:
           - name: APP_ENV
@@ -70,6 +74,22 @@ spec:
             value: {{ .Values.apiOauth2Proxy.tenantServiceUrl | quote }}
           image: {{ .Values.global.imageRegistry }}/api-oauth2-proxy:{{ .Values.apiOauth2Proxy.image.tag }}
           name: api-oauth2-proxy
+          {{- with .Values.apiOauth2Proxy.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiOauth2Proxy.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiOauth2Proxy.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiOauth2Proxy.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           resources:
             {{- toYaml .Values.apiOauth2Proxy.resources | nindent 12 }}
           ports:

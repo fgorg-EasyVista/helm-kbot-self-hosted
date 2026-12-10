@@ -55,6 +55,10 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with .Values.apiAuthPdfConverter.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: api-auth-pdf-converter
           env:
@@ -75,6 +79,22 @@ spec:
           - name: TENANT_SERVICE_URL
             value: {{ .Values.apiAuthPdfConverter.tenantServiceUrl | default .Values.apiAuthAntivirus.tenantServiceUrl | quote }}
           image: {{ .Values.global.imageRegistry }}/api-auth-pdf-converter:{{ .Values.apiAuthPdfConverter.image.tag }}
+          {{- with .Values.apiAuthPdfConverter.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthPdfConverter.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthPdfConverter.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthPdfConverter.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           resources:
             {{- toYaml .Values.apiAuthPdfConverter.resources | nindent 12 }}
           ports:

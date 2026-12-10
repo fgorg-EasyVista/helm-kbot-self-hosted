@@ -48,6 +48,14 @@ apiAuthAntivirus:
   # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
   # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
   strategy: {}
+  # Probes, for example httpGet on the service's health endpoint. Empty renders no probe.
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  # Container securityContext. Empty renders none.
+  securityContext: {}
+  # Pod securityContext. Empty renders none.
+  podSecurityContext: {}
   tenantServiceUrl: ""
 apiAuthPdfConverter:
   autoscaling:
@@ -97,6 +105,14 @@ apiAuthPdfConverter:
   # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
   # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
   strategy: {}
+  # Probes, for example httpGet on the service's health endpoint. Empty renders no probe.
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  # Container securityContext. Empty renders none.
+  securityContext: {}
+  # Pod securityContext. Empty renders none.
+  podSecurityContext: {}
   # URL of api-authentication. Falls back to apiAuthAntivirus.tenantServiceUrl when empty.
   tenantServiceUrl: ""
 apiAuthentication:
@@ -144,6 +160,14 @@ apiAuthentication:
   # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
   # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
   strategy: {}
+  # Probes, for example httpGet on the service's health endpoint. Empty renders no probe.
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  # Container securityContext. Empty renders none.
+  securityContext: {}
+  # Pod securityContext. Empty renders none.
+  podSecurityContext: {}
 apiFiles:
   autoscaling:
     enabled: true
@@ -203,6 +227,16 @@ apiFiles:
   # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
   # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
   strategy: {}
+  # Probes, for example httpGet on the service's health endpoint. Empty renders no probe.
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  # Container securityContext. Empty renders none.
+  securityContext: {}
+  # Pod securityContext. Empty keeps fsGroup 1000.
+  podSecurityContext: {}
+  # securityContext of the storage-nginx-redirect sidecar. Empty renders none.
+  nginxSecurityContext: {}
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
   tenantServiceUrl: ""
 apiGotenberg:
@@ -246,6 +280,14 @@ apiGotenberg:
   # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
   # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
   strategy: {}
+  # Probes and container securityContext. Empty keeps the built-in /health probes
+  # and the securityContext with runAsUser 1001.
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  securityContext: {}
+  # Pod securityContext. Empty renders none.
+  podSecurityContext: {}
 apiOauth2Proxy:
   autoscaling:
     enabled: true
@@ -285,5 +327,13 @@ apiOauth2Proxy:
   # Deployment strategy. Empty means RollingUpdate with maxSurge 1 and maxUnavailable 0.
   # Use type Recreate when the volume is ReadWriteOnce and runs with one replica.
   strategy: {}
+  # Probes, for example httpGet on the service's health endpoint. Empty renders no probe.
+  livenessProbe: {}
+  readinessProbe: {}
+  startupProbe: {}
+  # Container securityContext. Empty renders none.
+  securityContext: {}
+  # Pod securityContext. Empty renders none.
+  podSecurityContext: {}
   # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
   tenantServiceUrl: ""

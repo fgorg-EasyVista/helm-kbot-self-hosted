@@ -55,6 +55,10 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with .Values.apiAuthAntivirus.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - env:
           - name: APP_ENV
@@ -69,6 +73,22 @@ spec:
             value: {{ .Values.apiAuthAntivirus.tenantServiceUrl | quote }}
           image: {{ .Values.global.imageRegistry }}/api-auth-antivirus:{{ .Values.apiAuthAntivirus.image.tag }}
           name: api-auth-antivirus
+          {{- with .Values.apiAuthAntivirus.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthAntivirus.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthAntivirus.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthAntivirus.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           resources:
             {{- toYaml .Values.apiAuthAntivirus.resources | nindent 12 }}
           ports:

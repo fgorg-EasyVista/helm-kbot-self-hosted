@@ -55,6 +55,10 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with .Values.apiAuthentication.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - env:
           - name: APP_ENV
@@ -85,6 +89,22 @@ spec:
             value: {{ .Values.apiAuthentication.postgres.port | quote }}
           image: {{ .Values.global.imageRegistry }}/api-authentication:{{ .Values.apiAuthentication.image.tag }}
           name: api-authentication
+          {{- with .Values.apiAuthentication.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthentication.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthentication.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiAuthentication.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           resources:
             {{- toYaml .Values.apiAuthentication.resources | nindent 12 }}
           ports:

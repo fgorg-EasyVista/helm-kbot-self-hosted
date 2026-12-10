@@ -83,13 +83,18 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.ingress.path | string | `"/"` |  |
 | apiAuthAntivirus.ingress.pathType | string | `"Prefix"` |  |
 | apiAuthAntivirus.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-auth-antivirus-prod-cert |
+| apiAuthAntivirus.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
 | apiAuthAntivirus.podExtraAnnotations | object | `{}` |  |
 | apiAuthAntivirus.podExtraLabels | object | `{}` |  |
+| apiAuthAntivirus.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
+| apiAuthAntivirus.readinessProbe | object | `{}` | Container readinessProbe; empty renders none |
 | apiAuthAntivirus.resources.limits.cpu | string | `"800m"` |  |
 | apiAuthAntivirus.resources.limits.memory | string | `"700Mi"` |  |
 | apiAuthAntivirus.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthAntivirus.resources.requests.memory | string | `"300Mi"` |  |
+| apiAuthAntivirus.securityContext | object | `{}` | Container securityContext; empty renders none |
 | apiAuthAntivirus.service.annotations | object | `{}` |  |
+| apiAuthAntivirus.startupProbe | object | `{}` | Container startupProbe; empty renders none |
 | apiAuthAntivirus.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiAuthAntivirus.tenantServiceUrl | string | `""` |  |
 
@@ -111,19 +116,24 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthentication.ingress.hostname | string | `""` | Host of the Ingress; no Ingress is rendered when both are empty |
 | apiAuthentication.ingress.ingressClassName | string | `""` |  |
 | apiAuthentication.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-authentication-prod-cert |
+| apiAuthentication.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
 | apiAuthentication.podExtraAnnotations | object | `{}` |  |
 | apiAuthentication.podExtraLabels | object | `{}` |  |
+| apiAuthentication.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
 | apiAuthentication.postgres.dbName | string | `""` |  |
 | apiAuthentication.postgres.host | string | `""` |  |
 | apiAuthentication.postgres.password.secretKey | string | `"psql-kbot-password"` |  |
 | apiAuthentication.postgres.password.secretName | string | `"kbot-secrets"` |  |
 | apiAuthentication.postgres.port | string | `"5432"` |  |
 | apiAuthentication.postgres.user | string | `""` |  |
+| apiAuthentication.readinessProbe | object | `{}` | Container readinessProbe; empty renders none |
 | apiAuthentication.resources.limits.cpu | string | `"600m"` |  |
 | apiAuthentication.resources.limits.memory | string | `"500Mi"` |  |
 | apiAuthentication.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthentication.resources.requests.memory | string | `"300Mi"` |  |
+| apiAuthentication.securityContext | object | `{}` | Container securityContext; empty renders none |
 | apiAuthentication.service.annotations | object | `{}` |  |
+| apiAuthentication.startupProbe | object | `{}` | Container startupProbe; empty renders none |
 | apiAuthentication.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 
 ## Values - apiAuthPdfConverter
@@ -148,18 +158,23 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.ingress.path | string | `"/"` |  |
 | apiAuthPdfConverter.ingress.pathType | string | `"Prefix"` |  |
 | apiAuthPdfConverter.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-auth-pdf-converter-prod-cert |
+| apiAuthPdfConverter.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
 | apiAuthPdfConverter.podExtraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.podExtraLabels | object | `{}` |  |
+| apiAuthPdfConverter.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
 | apiAuthPdfConverter.pvc.accessModes | list | `[]` | Access modes of the volume; empty means [ReadWriteMany] |
 | apiAuthPdfConverter.pvc.enabled | bool | `true` |  |
 | apiAuthPdfConverter.pvc.name | string | `"api-auth-pdf-converter-data"` |  |
 | apiAuthPdfConverter.pvc.size | string | `"5Gi"` |  |
 | apiAuthPdfConverter.pvc.storageClassName | string | `""` |  |
+| apiAuthPdfConverter.readinessProbe | object | `{}` | Container readinessProbe; empty renders none |
 | apiAuthPdfConverter.resources.limits.cpu | string | `"75m"` |  |
 | apiAuthPdfConverter.resources.limits.memory | string | `"350Mi"` |  |
 | apiAuthPdfConverter.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthPdfConverter.resources.requests.memory | string | `"300Mi"` |  |
+| apiAuthPdfConverter.securityContext | object | `{}` | Container securityContext; empty renders none |
 | apiAuthPdfConverter.service.annotations | object | `{}` |  |
+| apiAuthPdfConverter.startupProbe | object | `{}` | Container startupProbe; empty renders none |
 | apiAuthPdfConverter.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiAuthPdfConverter.tenantServiceUrl | string | `""` | URL of api-authentication; falls back to apiAuthAntivirus.tenantServiceUrl |
 
@@ -185,8 +200,11 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.ingress.ingressClassName | string | `""` |  |
 | apiFiles.ingress.labels | object | `{}` |  |
 | apiFiles.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-files-prod-cert |
+| apiFiles.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
+| apiFiles.nginxSecurityContext | object | `{}` | securityContext of the storage-nginx-redirect sidecar; empty renders none |
 | apiFiles.podExtraAnnotations | object | `{}` |  |
 | apiFiles.podExtraLabels | object | `{}` |  |
+| apiFiles.podSecurityContext | object | `{}` | Pod securityContext; empty keeps fsGroup 1000 |
 | apiFiles.postgres.dbName | string | `""` |  |
 | apiFiles.postgres.host | string | `""` |  |
 | apiFiles.postgres.password.secretKey | string | `""` |  |
@@ -198,11 +216,14 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.pvc.name | string | `"files-data-storage"` |  |
 | apiFiles.pvc.size | string | `"10Gi"` |  |
 | apiFiles.pvc.storageClassName | string | `""` |  |
+| apiFiles.readinessProbe | object | `{}` | Container readinessProbe; empty renders none |
 | apiFiles.resources.limits.cpu | string | `"300m"` |  |
 | apiFiles.resources.limits.memory | string | `"500Mi"` |  |
 | apiFiles.resources.requests.cpu | string | `"25m"` |  |
 | apiFiles.resources.requests.memory | string | `"250Mi"` |  |
+| apiFiles.securityContext | object | `{}` | Container securityContext; empty renders none |
 | apiFiles.service.annotations | object | `{}` |  |
+| apiFiles.startupProbe | object | `{}` | Container startupProbe; empty renders none |
 | apiFiles.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiFiles.tenantServiceUrl | string | `""` | URL of api-authentication |
 
@@ -228,13 +249,18 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiGotenberg.extraAnnotations | object | `{}` |  |
 | apiGotenberg.extraLabels | object | `{}` |  |
 | apiGotenberg.image.tag | float | `8.21` |  |
+| apiGotenberg.livenessProbe | object | `{}` | Empty keeps the built-in httpGet /health probe |
 | apiGotenberg.podExtraAnnotations | object | `{}` |  |
 | apiGotenberg.podExtraLabels | object | `{}` |  |
+| apiGotenberg.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
+| apiGotenberg.readinessProbe | object | `{}` | Empty keeps the built-in httpGet /health probe |
 | apiGotenberg.resources.limits.cpu | string | `"800m"` |  |
 | apiGotenberg.resources.limits.memory | string | `"1.5Gi"` |  |
 | apiGotenberg.resources.requests.cpu | string | `"200m"` |  |
 | apiGotenberg.resources.requests.memory | string | `"400Mi"` |  |
+| apiGotenberg.securityContext | object | `{}` | Container securityContext; empty keeps privileged false and runAsUser 1001 |
 | apiGotenberg.service.annotations | object | `{}` |  |
+| apiGotenberg.startupProbe | object | `{}` | Empty renders none |
 | apiGotenberg.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 
 ## Values - apiOauth2Proxy
@@ -258,12 +284,17 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.ingress.path | string | `"/"` |  |
 | apiOauth2Proxy.ingress.pathType | string | `"Prefix"` |  |
 | apiOauth2Proxy.ingress.tls.secretName | string | `""` | TLS secret of the Ingress; empty means tls-api-oauth2-proxy-prod-cert |
+| apiOauth2Proxy.livenessProbe | object | `{}` | Container livenessProbe; empty renders none |
 | apiOauth2Proxy.podExtraAnnotations | object | `{}` |  |
 | apiOauth2Proxy.podExtraLabels | object | `{}` |  |
+| apiOauth2Proxy.podSecurityContext | object | `{}` | Pod securityContext; empty renders none |
+| apiOauth2Proxy.readinessProbe | object | `{}` | Container readinessProbe; empty renders none |
 | apiOauth2Proxy.resources.limits.cpu | string | `"75m"` |  |
 | apiOauth2Proxy.resources.limits.memory | string | `"200Mi"` |  |
 | apiOauth2Proxy.resources.requests.cpu | string | `"25m"` |  |
 | apiOauth2Proxy.resources.requests.memory | string | `"100Mi"` |  |
+| apiOauth2Proxy.securityContext | object | `{}` | Container securityContext; empty renders none |
 | apiOauth2Proxy.service.annotations | object | `{}` |  |
+| apiOauth2Proxy.startupProbe | object | `{}` | Container startupProbe; empty renders none |
 | apiOauth2Proxy.strategy | object | `{}` | Deployment strategy; empty means RollingUpdate with maxSurge 1 and maxUnavailable 0 |
 | apiOauth2Proxy.tenantServiceUrl | string | `""` | URL of api-authentication |

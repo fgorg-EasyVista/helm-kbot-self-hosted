@@ -91,6 +91,22 @@ spec:
             value: {{ .Values.apiFiles.tenantServiceUrl | quote }}
           image: {{ .Values.global.imageRegistry }}/api-files:{{ .Values.apiFiles.image.tag }}
           name: api-files
+          {{- with .Values.apiFiles.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiFiles.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiFiles.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.apiFiles.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           resources:
             {{- toYaml .Values.apiFiles.resources | nindent 12 }}
           ports:
@@ -107,13 +123,22 @@ spec:
         - name: storage-nginx-redirect
           image: {{ .Values.global.imageRegistry }}/nginx-forked:b68f98e4
           restartPolicy: Always
+          {{- with .Values.apiFiles.nginxSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           volumeMounts:
             - mountPath: /etc/nginx/conf.d
               name: nginx-config
             - mountPath: /var/www/storage
               name: files-data-storage
+      {{- if .Values.apiFiles.podSecurityContext }}
+      securityContext:
+        {{- toYaml .Values.apiFiles.podSecurityContext | nindent 8 }}
+      {{- else }}
       securityContext:
         fsGroup: 1000
+      {{- end }}
       volumes:
         - name: files-data-storage
           persistentVolumeClaim:
