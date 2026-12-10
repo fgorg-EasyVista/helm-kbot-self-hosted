@@ -1,5 +1,5 @@
 {{- if and .Values.apiAuthentication.enabled .Values.apiAuthentication.ingress.enabled }}
-{{- $hostname := .Values.apiAuthentication.ingress.hostname | default "" -}}
+{{- $hostname := .Values.apiAuthentication.ingress.hostname | default .Values.apiAuthentication.ingress.host | default "" -}}
 {{- if $hostname }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress

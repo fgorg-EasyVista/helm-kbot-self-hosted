@@ -1,5 +1,5 @@
 {{- if and .Values.apiFiles.enabled .Values.apiFiles.ingress.enabled }}
-{{- $hostname := .Values.apiFiles.ingress.hostname | default "" -}}
+{{- $hostname := .Values.apiFiles.ingress.hostname | default .Values.apiFiles.ingress.host | default "" -}}
 {{- if $hostname }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress

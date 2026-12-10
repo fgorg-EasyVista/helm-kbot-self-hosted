@@ -106,7 +106,8 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthentication.extraLabels | object | `{}` |  |
 | apiAuthentication.image.tag | string | `"7122aa0c"` |  |
 | apiAuthentication.ingress.enabled | bool | `true` |  |
-| apiAuthentication.ingress.host | string | `""` |  |
+| apiAuthentication.ingress.host | string | `""` | Older name of ingress.hostname, used when hostname is empty |
+| apiAuthentication.ingress.hostname | string | `""` | Host of the Ingress; no Ingress is rendered when both are empty |
 | apiAuthentication.ingress.ingressClassName | string | `""` |  |
 | apiAuthentication.podExtraAnnotations | object | `{}` |  |
 | apiAuthentication.podExtraLabels | object | `{}` |  |
@@ -173,7 +174,8 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.image.tag | string | `"0081b9a5"` |  |
 | apiFiles.ingress.annotations | object | `{}` |  |
 | apiFiles.ingress.enabled | bool | `true` |  |
-| apiFiles.ingress.host | string | `""` |  |
+| apiFiles.ingress.host | string | `""` | Older name of ingress.hostname, used when hostname is empty |
+| apiFiles.ingress.hostname | string | `""` | Host of the Ingress; no Ingress is rendered when both are empty |
 | apiFiles.podExtraAnnotations | object | `{}` |  |
 | apiFiles.podExtraLabels | object | `{}` |  |
 | apiFiles.postgres.dbName | string | `""` |  |
