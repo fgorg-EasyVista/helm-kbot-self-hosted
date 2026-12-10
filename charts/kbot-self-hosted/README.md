@@ -47,6 +47,21 @@ helm install kbot kbot-self-hosted/kbot-self-hosted --version 0.1.0 --namespace 
 helm upgrade kbot kbot-self-hosted/kbot-self-hosted --version 0.1.1 --namespace kbot --create-namespace -f kbot-helm-values.yaml
 ```
 
+## Gateway API instead of Ingress
+Clusters that route with the Gateway API (Envoy Gateway, Istio, Cilium, ...) can replace each
+Ingress by an `HTTPRoute`. TLS is terminated by the Gateway, so the route needs no certificate.
+```yaml
+apiAuthentication:
+  ingress:
+    enabled: false
+    hostname: api-authentication.kbot.example.com   # also used as the route hostname
+  httpRoute:
+    enabled: true
+    parentRefs:
+      - name: my-gateway
+        namespace: gateway-system
+```
+
 ## Changelog
 Can be found in both `CHANGELOG.md` file and in a release description.
 
@@ -74,6 +89,11 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.enabled | bool | `true` |  |
 | apiAuthAntivirus.extraAnnotations | object | `{}` |  |
 | apiAuthAntivirus.extraLabels | object | `{}` |  |
+| apiAuthAntivirus.httpRoute.annotations | object | `{}` |  |
+| apiAuthAntivirus.httpRoute.enabled | bool | `false` | Render a Gateway API HTTPRoute; set ingress.enabled false to replace the Ingress |
+| apiAuthAntivirus.httpRoute.hostnames | list | `[]` | Empty means the ingress hostname |
+| apiAuthAntivirus.httpRoute.labels | object | `{}` |  |
+| apiAuthAntivirus.httpRoute.parentRefs | list | `[]` | Gateways to attach to; required when enabled |
 | apiAuthAntivirus.image.tag | string | `"ff5b5707"` |  |
 | apiAuthAntivirus.ingress.annotations | object | `{}` |  |
 | apiAuthAntivirus.ingress.enabled | bool | `true` |  |
@@ -104,6 +124,11 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthentication.enabled | bool | `true` |  |
 | apiAuthentication.extraAnnotations | object | `{}` |  |
 | apiAuthentication.extraLabels | object | `{}` |  |
+| apiAuthentication.httpRoute.annotations | object | `{}` |  |
+| apiAuthentication.httpRoute.enabled | bool | `false` | Render a Gateway API HTTPRoute; set ingress.enabled false to replace the Ingress |
+| apiAuthentication.httpRoute.hostnames | list | `[]` | Empty means the ingress hostname |
+| apiAuthentication.httpRoute.labels | object | `{}` |  |
+| apiAuthentication.httpRoute.parentRefs | list | `[]` | Gateways to attach to; required when enabled |
 | apiAuthentication.image.tag | string | `"7122aa0c"` |  |
 | apiAuthentication.ingress.enabled | bool | `true` |  |
 | apiAuthentication.ingress.host | string | `""` |  |
@@ -134,6 +159,11 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.enabled | bool | `true` |  |
 | apiAuthPdfConverter.extraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.extraLabels | object | `{}` |  |
+| apiAuthPdfConverter.httpRoute.annotations | object | `{}` |  |
+| apiAuthPdfConverter.httpRoute.enabled | bool | `false` | Render a Gateway API HTTPRoute; set ingress.enabled false to replace the Ingress |
+| apiAuthPdfConverter.httpRoute.hostnames | list | `[]` | Empty means the ingress hostname |
+| apiAuthPdfConverter.httpRoute.labels | object | `{}` |  |
+| apiAuthPdfConverter.httpRoute.parentRefs | list | `[]` | Gateways to attach to; required when enabled |
 | apiAuthPdfConverter.image.tag | string | `"35a2731b"` |  |
 | apiAuthPdfConverter.ingress.annotations | object | `{}` |  |
 | apiAuthPdfConverter.ingress.enabled | bool | `true` |  |
@@ -169,6 +199,11 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.enabled | bool | `true` |  |
 | apiFiles.extraAnnotations | object | `{}` |  |
 | apiFiles.extraLabels | object | `{}` |  |
+| apiFiles.httpRoute.annotations | object | `{}` |  |
+| apiFiles.httpRoute.enabled | bool | `false` | Render a Gateway API HTTPRoute; set ingress.enabled false to replace the Ingress |
+| apiFiles.httpRoute.hostnames | list | `[]` | Empty means the ingress hostname |
+| apiFiles.httpRoute.labels | object | `{}` |  |
+| apiFiles.httpRoute.parentRefs | list | `[]` | Gateways to attach to; required when enabled |
 | apiFiles.image.tag | string | `"0081b9a5"` |  |
 | apiFiles.ingress.annotations | object | `{}` |  |
 | apiFiles.ingress.enabled | bool | `true` |  |
@@ -233,6 +268,11 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.enabled | bool | `false` |  |
 | apiOauth2Proxy.extraAnnotations | object | `{}` |  |
 | apiOauth2Proxy.extraLabels | object | `{}` |  |
+| apiOauth2Proxy.httpRoute.annotations | object | `{}` |  |
+| apiOauth2Proxy.httpRoute.enabled | bool | `false` | Render a Gateway API HTTPRoute; set ingress.enabled false to replace the Ingress |
+| apiOauth2Proxy.httpRoute.hostnames | list | `[]` | Empty means the ingress hostname |
+| apiOauth2Proxy.httpRoute.labels | object | `{}` |  |
+| apiOauth2Proxy.httpRoute.parentRefs | list | `[]` | Gateways to attach to; required when enabled |
 | apiOauth2Proxy.image.tag | string | `"0fe52478"` |  |
 | apiOauth2Proxy.ingress.annotations | object | `{}` |  |
 | apiOauth2Proxy.ingress.enabled | bool | `true` |  |

@@ -46,6 +46,16 @@ apiAuthAntivirus:
   service:
     annotations: {}
   tenantServiceUrl: ""
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
 apiAuthPdfConverter:
   autoscaling:
     enabled: true
@@ -87,6 +97,16 @@ apiAuthPdfConverter:
       memory: 300Mi
   service:
     annotations: {}
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
 apiAuthentication:
   autoscaling:
     enabled: true
@@ -125,6 +145,16 @@ apiAuthentication:
       memory: 75Mi
   service:
     annotations: {}
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
 apiFiles:
   autoscaling:
     enabled: true
@@ -171,6 +201,16 @@ apiFiles:
       memory: 250Mi
   service:
     annotations: {}
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}
 apiGotenberg:
   args:
     - gotenberg
@@ -245,3 +285,13 @@ apiOauth2Proxy:
       memory: 100Mi
   service:
     annotations: {}
+  # Gateway API HTTPRoute, an alternative to the Ingress (set ingress.enabled false).
+  # TLS is terminated by the Gateway in parentRefs.
+  httpRoute:
+    enabled: false
+    # Gateways to attach to, for example [{name: my-gateway, namespace: gateway-system}]
+    parentRefs: []
+    # Empty means the ingress hostname
+    hostnames: []
+    annotations: {}
+    labels: {}

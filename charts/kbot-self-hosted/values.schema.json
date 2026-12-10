@@ -133,6 +133,26 @@
                 },
                 "tenantServiceUrl": {
                     "type": "string"
+                },
+                "httpRoute": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "parentRefs": {
+                            "type": "array"
+                        },
+                        "hostnames": {
+                            "type": "array"
+                        },
+                        "annotations": {
+                            "type": "object"
+                        },
+                        "labels": {
+                            "type": "object"
+                        }
+                    }
                 }
             }
         },
@@ -281,6 +301,26 @@
                             "type": "object"
                         }
                     }
+                },
+                "httpRoute": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "parentRefs": {
+                            "type": "array"
+                        },
+                        "hostnames": {
+                            "type": "array"
+                        },
+                        "annotations": {
+                            "type": "object"
+                        },
+                        "labels": {
+                            "type": "object"
+                        }
+                    }
                 }
             }
         },
@@ -417,6 +457,26 @@
                     "type": "object",
                     "properties": {
                         "annotations": {
+                            "type": "object"
+                        }
+                    }
+                },
+                "httpRoute": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "parentRefs": {
+                            "type": "array"
+                        },
+                        "hostnames": {
+                            "type": "array"
+                        },
+                        "annotations": {
+                            "type": "object"
+                        },
+                        "labels": {
                             "type": "object"
                         }
                     }
@@ -584,6 +644,26 @@
                     "type": "object",
                     "properties": {
                         "annotations": {
+                            "type": "object"
+                        }
+                    }
+                },
+                "httpRoute": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "parentRefs": {
+                            "type": "array"
+                        },
+                        "hostnames": {
+                            "type": "array"
+                        },
+                        "annotations": {
+                            "type": "object"
+                        },
+                        "labels": {
                             "type": "object"
                         }
                     }
@@ -818,6 +898,26 @@
                     "type": "object",
                     "properties": {
                         "annotations": {
+                            "type": "object"
+                        }
+                    }
+                },
+                "httpRoute": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "parentRefs": {
+                            "type": "array"
+                        },
+                        "hostnames": {
+                            "type": "array"
+                        },
+                        "annotations": {
+                            "type": "object"
+                        },
+                        "labels": {
                             "type": "object"
                         }
                     }
