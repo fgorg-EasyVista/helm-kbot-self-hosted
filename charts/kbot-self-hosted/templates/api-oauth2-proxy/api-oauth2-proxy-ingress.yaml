@@ -25,8 +25,8 @@ spec:
     - host: {{ tpl $hostname $ | quote }}
       http:
         paths:
-          - path: /
-            pathType: Prefix
+          - path: {{ .Values.apiOauth2Proxy.ingress.path | default "/" }}
+            pathType: {{ .Values.apiOauth2Proxy.ingress.pathType | default "Prefix" }}
             backend:
               service:
                 name: api-oauth2-proxy
@@ -35,6 +35,6 @@ spec:
   tls:
     - hosts:
       - {{ tpl $hostname $ }}
-      secretName: tls-api-oauth2-proxy-prod-cert
+      secretName: {{ dig "tls" "secretName" "" .Values.apiOauth2Proxy.ingress | default "tls-api-oauth2-proxy-prod-cert" }}
 {{- end }}
 {{- end }}
