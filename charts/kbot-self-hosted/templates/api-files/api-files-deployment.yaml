@@ -68,21 +68,17 @@ spec:
             value: {{ .Values.global.logLevel | default "warning" | quote }}
           - name: MODE
             value: prod
-          {{- /* apiFiles.postgres wins field by field; an empty field falls back to apiAuthentication.postgres */}}
-          {{- $authPg := .Values.apiAuthentication.postgres }}
-          {{- $filesPg := .Values.apiFiles.postgres | default dict }}
-          {{- $pgSecretName := dig "password" "secretName" "" $filesPg | default (dig "password" "secretName" "" $authPg) }}
           - name: POSTGRES_USER
-            value: {{ $filesPg.user | default $authPg.user | quote }}
+            value: {{ .Values.apiFiles.postgres.user | quote }}
           - name: POSTGRES_HOST
-            value: {{ $filesPg.host | default $authPg.host | quote }}
+            value: {{ .Values.apiFiles.postgres.host | quote }}
           - name: POSTGRES_PASSWORD
             valueFrom:
               secretKeyRef:
-                name: {{ if $pgSecretName }}{{ $pgSecretName }}{{ else }}{{ .Values.global.secretName | default "kbot-secrets" }}{{ end }}
-                key: {{ dig "password" "secretKey" "" $filesPg | default (dig "password" "secretKey" "" $authPg) | quote }}
+                name: {{ .Values.apiFiles.postgres.password.secretName | default .Values.global.secretName | default "kbot-secrets" | quote }}
+                key: {{ .Values.apiFiles.postgres.password.secretKey | quote }}
           - name: POSTGRES_PORT
-            value: {{ $filesPg.port | default $authPg.port | default "5432" | quote }}
+            value: {{ .Values.apiFiles.postgres.port | default "5432" | quote }}
           - name: TENANT_SERVICE_URL
             value: {{ include "kbot.tenantServiceUrl" . | quote }}
           image: {{ .Values.global.imageRegistry }}/api-files:{{ .Values.apiFiles.image.tag }}

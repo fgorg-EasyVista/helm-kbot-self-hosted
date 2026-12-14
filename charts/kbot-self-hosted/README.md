@@ -184,9 +184,9 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.podExtraLabels | object | `{}` |  |
 | apiFiles.postgres.dbName | string | `""` |  |
 | apiFiles.postgres.host | string | `""` |  |
-| apiFiles.postgres.password.secretKey | string | `""` |  |
-| apiFiles.postgres.password.secretName | string | `""` |  |
-| apiFiles.postgres.port | string | `"5432"` | Empty fields of apiFiles.postgres fall back to apiAuthentication.postgres |
+| apiFiles.postgres.password.secretKey | string | `"psql-kbot-password"` |  |
+| apiFiles.postgres.password.secretName | string | `"kbot-secrets"` |  |
+| apiFiles.postgres.port | string | `"5432"` |  |
 | apiFiles.postgres.user | string | `""` |  |
 | apiFiles.pvc.enabled | bool | `true` |  |
 | apiFiles.pvc.name | string | `"files-data-storage"` |  |

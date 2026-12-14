@@ -163,16 +163,14 @@ apiFiles:
   podExtraAnnotations: {}
   podExtraLabels: {}
   tolerations: []
-  # Database settings of api-files. Every empty field falls back to the same field
-  # of apiAuthentication.postgres, so both services can share one PostgreSQL.
   postgres:
     dbName: ""
     user: ""
     host: ""
     port: "5432"
     password:
-      secretName: ""
-      secretKey: ""
+      secretName: "kbot-secrets"
+      secretKey: "psql-kbot-password"
   pvc:
     enabled: true
     name: files-data-storage
