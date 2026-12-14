@@ -113,9 +113,6 @@ apiAuthentication:
     ingressClassName: ""
     host: ""
     hostname: ""
-    tls:
-      # Empty means tls-api-authentication-prod-cert
-      secretName: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -160,9 +157,6 @@ apiFiles:
     ingressClassName: ""
     annotations: {}
     labels: {}
-    tls:
-      # Empty means tls-api-files-prod-cert
-      secretName: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}

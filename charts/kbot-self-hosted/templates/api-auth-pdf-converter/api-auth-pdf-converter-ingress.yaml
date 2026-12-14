@@ -35,7 +35,7 @@ spec:
   tls:
     - hosts:
       - {{ tpl $hostname $ }}
-      secretName: {{ dig "tls" "secretName" "" .Values.apiAuthPdfConverter.ingress | default "tls-api-auth-pdf-converter-prod-cert" | quote }}
+      secretName: "tls-api-auth-pdf-converter-prod-cert"
 {{- end }}
 {{- end }}
 

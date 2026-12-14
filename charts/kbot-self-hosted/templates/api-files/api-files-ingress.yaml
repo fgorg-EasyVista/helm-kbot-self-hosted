@@ -42,7 +42,7 @@ spec:
   tls:
     - hosts:
       - {{ $hostname }}
-      secretName: {{ dig "tls" "secretName" "" .Values.apiFiles.ingress | default "tls-api-files-prod-cert" | quote }}
+      secretName: "tls-api-files-prod-cert"
 {{- end }}
 {{- end }}
 

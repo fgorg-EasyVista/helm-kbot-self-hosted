@@ -350,14 +350,6 @@
                         },
                         "hostname": {
                             "type": "string"
-                        },
-                        "tls": {
-                            "type": "object",
-                            "properties": {
-                                "secretName": {
-                                    "type": "string"
-                                }
-                            }
                         }
                     }
                 },
@@ -517,14 +509,6 @@
                         },
                         "labels": {
                             "type": "object"
-                        },
-                        "tls": {
-                            "type": "object",
-                            "properties": {
-                                "secretName": {
-                                    "type": "string"
-                                }
-                            }
                         }
                     }
                 },
