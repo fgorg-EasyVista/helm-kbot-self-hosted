@@ -57,7 +57,7 @@ spec:
           - name: APP_ENV
             value: "prod"
           - name: GOTENBERG_SERVICE_HOST
-            value: "http://api-gotenberg.kbot.svc.cluster.local"
+            value: {{ .Values.apiAuthPdfConverter.gotenbergServiceHost | default (printf "http://api-gotenberg.%s.svc.cluster.local" .Values.global.namespace) | quote }}
           - name: GOTENBERG_SERVICE_PORT
             value: "3000"
           - name: LOG_LEVEL
@@ -69,7 +69,7 @@ spec:
           - name: PDF_CONVERTER_STORAGE_ROOT
             value: "/home/konverso"
           - name: TENANT_SERVICE_URL
-            value: {{ .Values.apiAuthAntivirus.tenantServiceUrl | quote }}
+            value: {{ include "kbot.tenantServiceUrl" (dict "root" $ "service" "apiAuthPdfConverter") | quote }}
           image: {{ .Values.global.imageRegistry }}/api-auth-pdf-converter:{{ .Values.apiAuthPdfConverter.image.tag }}
           resources:
             {{- toYaml .Values.apiAuthPdfConverter.resources | nindent 12 }}

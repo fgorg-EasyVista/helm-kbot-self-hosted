@@ -3,6 +3,7 @@ global:
   namespace: kbot
   imageRegistry: konversoai.azurecr.io
   logLevel: "warning"
+  tenantServiceUrl: ""
   # Image pull secret to use for registry authentication.
   # Alternatively, the value may be specified as an array of strings.
   imagePullSecrets: []
@@ -31,7 +32,7 @@ apiAuthAntivirus:
     annotations: {}
     labels: {}
     tls:
-      secretName: ""
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -67,6 +68,7 @@ apiAuthPdfConverter:
   enabled: true
   extraAnnotations: {}
   extraLabels: {}
+  gotenbergServiceHost: ""
   image:
     tag: v2026.10.3
   ingress:
@@ -78,7 +80,7 @@ apiAuthPdfConverter:
     annotations: {}
     labels: {}
     tls:
-      secretName: ""
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -107,6 +109,7 @@ apiAuthPdfConverter:
     hostnames: []
     annotations: {}
     labels: {}
+  tenantServiceUrl: ""
 apiAuthentication:
   autoscaling:
     enabled: true
@@ -124,6 +127,9 @@ apiAuthentication:
     enabled: true
     ingressClassName: ""
     host: ""
+    hostname: ""
+    tls:
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -174,7 +180,12 @@ apiFiles:
   ingress:
     enabled: true
     host: ""
+    hostname: ""
+    ingressClassName: ""
     annotations: {}
+    labels: {}
+    tls:
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -185,8 +196,8 @@ apiFiles:
     host: ""
     port: "5432"
     password:
-      secretName: ""
-      secretKey: ""
+      secretName: "kbot-secrets"
+      secretKey: "psql-kbot-password"
   pvc:
     enabled: true
     name: files-data-storage
@@ -211,6 +222,7 @@ apiFiles:
     hostnames: []
     annotations: {}
     labels: {}
+  tenantServiceUrl: ""
 apiGotenberg:
   args:
     - gotenberg
@@ -271,7 +283,7 @@ apiOauth2Proxy:
     annotations: {}
     labels: {}
     tls:
-      secretName: ""
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -295,3 +307,4 @@ apiOauth2Proxy:
     hostnames: []
     annotations: {}
     labels: {}
+  tenantServiceUrl: ""

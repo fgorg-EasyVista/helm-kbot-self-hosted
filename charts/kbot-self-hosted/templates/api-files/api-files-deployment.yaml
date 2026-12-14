@@ -69,18 +69,18 @@ spec:
           - name: MODE
             value: prod
           - name: POSTGRES_USER
-            value: {{ .Values.apiAuthentication.postgres.user | quote }}
+            value: {{ .Values.apiFiles.postgres.user | quote }}
           - name: POSTGRES_HOST
-            value: {{ .Values.apiAuthentication.postgres.host | quote }}
+            value: {{ .Values.apiFiles.postgres.host | quote }}
           - name: POSTGRES_PASSWORD
             valueFrom:
               secretKeyRef:
-                name: {{ if .Values.apiAuthentication.postgres.password.secretName }}{{ .Values.apiAuthentication.postgres.password.secretName }}{{ else }}{{ .Values.global.secretName | default "kbot-secrets" }}{{ end }}
-                key: {{ .Values.apiAuthentication.postgres.password.secretKey | quote }}
+                name: {{ .Values.apiFiles.postgres.password.secretName | default .Values.global.secretName | default "kbot-secrets" | quote }}
+                key: {{ .Values.apiFiles.postgres.password.secretKey | quote }}
           - name: POSTGRES_PORT
-            value: {{ .Values.apiAuthentication.postgres.port | quote }}
+            value: {{ .Values.apiFiles.postgres.port | default "5432" | quote }}
           - name: TENANT_SERVICE_URL
-            value: {{ .Values.apiFiles.tenantServiceUrl | quote }}
+            value: {{ include "kbot.tenantServiceUrl" (dict "root" $ "service" "apiFiles") | quote }}
           image: {{ .Values.global.imageRegistry }}/api-files:{{ .Values.apiFiles.image.tag }}
           name: api-files
           resources:
