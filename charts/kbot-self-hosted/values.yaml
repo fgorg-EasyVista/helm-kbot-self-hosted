@@ -34,7 +34,8 @@ apiAuthAntivirus:
     annotations: {}
     labels: {}
     tls:
-      secretName: ""
+      # Existing TLS secret in the release namespace. Empty means tls-api-auth-antivirus-prod-cert
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -74,7 +75,8 @@ apiAuthPdfConverter:
     annotations: {}
     labels: {}
     tls:
-      secretName: ""
+      # Existing TLS secret in the release namespace. Empty means tls-api-auth-pdf-converter-prod-cert
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -113,6 +115,9 @@ apiAuthentication:
     ingressClassName: ""
     host: ""
     hostname: ""
+    tls:
+      # Existing TLS secret in the release namespace. Empty means tls-api-authentication-prod-cert
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -157,6 +162,9 @@ apiFiles:
     ingressClassName: ""
     annotations: {}
     labels: {}
+    tls:
+      # Existing TLS secret in the release namespace. Empty means tls-api-files-prod-cert
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}
@@ -245,7 +253,8 @@ apiOauth2Proxy:
     annotations: {}
     labels: {}
     tls:
-      secretName: ""
+      # Existing TLS secret in the release namespace. Empty means tls-api-oauth2-proxy-prod-cert
+      existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
   podExtraLabels: {}

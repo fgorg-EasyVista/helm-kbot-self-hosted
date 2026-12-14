@@ -72,7 +72,7 @@
                         "tls": {
                             "type": "object",
                             "properties": {
-                                "secretName": {
+                                "existingSecret": {
                                     "type": "string"
                                 }
                             }
@@ -209,7 +209,7 @@
                         "tls": {
                             "type": "object",
                             "properties": {
-                                "secretName": {
+                                "existingSecret": {
                                     "type": "string"
                                 }
                             }
@@ -350,6 +350,14 @@
                         },
                         "hostname": {
                             "type": "string"
+                        },
+                        "tls": {
+                            "type": "object",
+                            "properties": {
+                                "existingSecret": {
+                                    "type": "string"
+                                }
+                            }
                         }
                     }
                 },
@@ -509,6 +517,14 @@
                         },
                         "labels": {
                             "type": "object"
+                        },
+                        "tls": {
+                            "type": "object",
+                            "properties": {
+                                "existingSecret": {
+                                    "type": "string"
+                                }
+                            }
                         }
                     }
                 },
@@ -787,7 +803,7 @@
                         "tls": {
                             "type": "object",
                             "properties": {
-                                "secretName": {
+                                "existingSecret": {
                                     "type": "string"
                                 }
                             }
