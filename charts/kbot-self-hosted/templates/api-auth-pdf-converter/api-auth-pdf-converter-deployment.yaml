@@ -69,7 +69,7 @@ spec:
           - name: PDF_CONVERTER_STORAGE_ROOT
             value: "/home/konverso"
           - name: TENANT_SERVICE_URL
-            value: {{ .Values.apiAuthPdfConverter.tenantServiceUrl | default .Values.apiAuthAntivirus.tenantServiceUrl | quote }}
+            value: {{ include "kbot.tenantServiceUrl" . | quote }}
           image: {{ .Values.global.imageRegistry }}/api-auth-pdf-converter:{{ .Values.apiAuthPdfConverter.image.tag }}
           resources:
             {{- toYaml .Values.apiAuthPdfConverter.resources | nindent 12 }}

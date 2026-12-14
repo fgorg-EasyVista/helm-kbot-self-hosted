@@ -62,7 +62,7 @@ spec:
           - name: LOG_LEVEL
             value: {{ .Values.global.logLevel | default "warning" | quote }}
           - name: TENANT_SERVICE_URL
-            value: {{ .Values.apiAuthAntivirus.tenantServiceUrl | quote }}
+            value: {{ include "kbot.tenantServiceUrl" . | quote }}
           image: {{ .Values.global.imageRegistry }}/api-auth-antivirus:{{ .Values.apiAuthAntivirus.image.tag }}
           name: api-auth-antivirus
           resources:

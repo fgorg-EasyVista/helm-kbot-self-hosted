@@ -30,12 +30,12 @@ spec:
               name: api-auth-antivirus
               port:
                 name: apirest
-          path: {{ .Values.apiAuthAntivirus.ingress.path | default "/" }}
-          pathType: {{ .Values.apiAuthAntivirus.ingress.pathType | default "Prefix" }}
+          path: {{ .Values.apiAuthAntivirus.ingress.path | default "/" | quote }}
+          pathType: {{ .Values.apiAuthAntivirus.ingress.pathType | default "Prefix" | quote }}
   tls:
     - hosts:
       - {{ tpl $hostname $ }}
-      secretName: {{ dig "tls" "secretName" "" .Values.apiAuthAntivirus.ingress | default "tls-api-auth-antivirus-prod-cert" }}
+      secretName: {{ dig "tls" "secretName" "" .Values.apiAuthAntivirus.ingress | default "tls-api-auth-antivirus-prod-cert" | quote }}
 {{- end }}
 {{- end }}
 

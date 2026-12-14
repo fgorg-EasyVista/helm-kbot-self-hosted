@@ -131,9 +131,6 @@
                         }
                     }
                 },
-                "tenantServiceUrl": {
-                    "type": "string"
-                },
                 "clamavSocketHost": {
                     "type": "string"
                 }
@@ -286,9 +283,6 @@
                     }
                 },
                 "gotenbergServiceHost": {
-                    "type": "string"
-                },
-                "tenantServiceUrl": {
                     "type": "string"
                 }
             }
@@ -624,9 +618,6 @@
                             "type": "object"
                         }
                     }
-                },
-                "tenantServiceUrl": {
-                    "type": "string"
                 }
             }
         },
@@ -861,9 +852,6 @@
                             "type": "object"
                         }
                     }
-                },
-                "tenantServiceUrl": {
-                    "type": "string"
                 }
             }
         },
@@ -880,6 +868,9 @@
                     "type": "string"
                 },
                 "namespace": {
+                    "type": "string"
+                },
+                "tenantServiceUrl": {
                     "type": "string"
                 }
             }

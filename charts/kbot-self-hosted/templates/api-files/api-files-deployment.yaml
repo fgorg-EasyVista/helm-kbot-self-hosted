@@ -82,9 +82,9 @@ spec:
                 name: {{ if $pgSecretName }}{{ $pgSecretName }}{{ else }}{{ .Values.global.secretName | default "kbot-secrets" }}{{ end }}
                 key: {{ dig "password" "secretKey" "" $filesPg | default (dig "password" "secretKey" "" $authPg) | quote }}
           - name: POSTGRES_PORT
-            value: {{ $filesPg.port | default $authPg.port | quote }}
+            value: {{ $filesPg.port | default $authPg.port | default "5432" | quote }}
           - name: TENANT_SERVICE_URL
-            value: {{ .Values.apiFiles.tenantServiceUrl | quote }}
+            value: {{ include "kbot.tenantServiceUrl" . | quote }}
           image: {{ .Values.global.imageRegistry }}/api-files:{{ .Values.apiFiles.image.tag }}
           name: api-files
           resources:

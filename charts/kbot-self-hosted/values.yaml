@@ -3,6 +3,9 @@ global:
   namespace: kbot
   imageRegistry: konversoai.azurecr.io
   logLevel: "warning"
+  # URL of api-authentication used by the other services.
+  # Empty means http://api-authentication.<global.namespace>.svc.cluster.local:5000/api/v1
+  tenantServiceUrl: ""
   # Image pull secret to use for registry authentication.
   # Alternatively, the value may be specified as an array of strings.
   imagePullSecrets: []
@@ -45,7 +48,6 @@ apiAuthAntivirus:
       memory: "300Mi"
   service:
     annotations: {}
-  tenantServiceUrl: ""
 apiAuthPdfConverter:
   autoscaling:
     enabled: true
@@ -89,8 +91,6 @@ apiAuthPdfConverter:
       memory: 300Mi
   service:
     annotations: {}
-  # URL of api-authentication. Falls back to apiAuthAntivirus.tenantServiceUrl when empty.
-  tenantServiceUrl: ""
 apiAuthentication:
   autoscaling:
     enabled: true
@@ -169,7 +169,7 @@ apiFiles:
     dbName: ""
     user: ""
     host: ""
-    port: ""
+    port: "5432"
     password:
       secretName: ""
       secretKey: ""
@@ -187,8 +187,6 @@ apiFiles:
       memory: 250Mi
   service:
     annotations: {}
-  # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
-  tenantServiceUrl: ""
 apiGotenberg:
   args:
     - gotenberg
@@ -263,5 +261,3 @@ apiOauth2Proxy:
       memory: 100Mi
   service:
     annotations: {}
-  # URL of api-authentication, for example http://api-authentication.kbot.svc.cluster.local:5000/api/v1
-  tenantServiceUrl: ""
