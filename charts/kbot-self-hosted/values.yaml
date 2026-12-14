@@ -48,6 +48,8 @@ apiAuthAntivirus:
       memory: "300Mi"
   service:
     annotations: {}
+  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
+  tenantServiceUrl: ""
 apiAuthPdfConverter:
   autoscaling:
     enabled: true
@@ -91,6 +93,8 @@ apiAuthPdfConverter:
       memory: 300Mi
   service:
     annotations: {}
+  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
+  tenantServiceUrl: ""
 apiAuthentication:
   autoscaling:
     enabled: true
@@ -185,6 +189,8 @@ apiFiles:
       memory: 250Mi
   service:
     annotations: {}
+  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
+  tenantServiceUrl: ""
 apiGotenberg:
   args:
     - gotenberg
@@ -259,3 +265,5 @@ apiOauth2Proxy:
       memory: 100Mi
   service:
     annotations: {}
+  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
+  tenantServiceUrl: ""

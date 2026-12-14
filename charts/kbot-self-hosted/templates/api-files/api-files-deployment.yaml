@@ -80,7 +80,7 @@ spec:
           - name: POSTGRES_PORT
             value: {{ .Values.apiFiles.postgres.port | default "5432" | quote }}
           - name: TENANT_SERVICE_URL
-            value: {{ include "kbot.tenantServiceUrl" . | quote }}
+            value: {{ include "kbot.tenantServiceUrl" (dict "root" $ "service" "apiFiles") | quote }}
           image: {{ .Values.global.imageRegistry }}/api-files:{{ .Values.apiFiles.image.tag }}
           name: api-files
           resources:

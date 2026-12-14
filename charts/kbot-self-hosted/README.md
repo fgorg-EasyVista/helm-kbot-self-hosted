@@ -61,7 +61,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | global.imageRegistry | string | `"konversoai.azurecr.io"` |  |
 | global.logLevel | string | `"warning"` |  |
 | global.namespace | string | `"kbot"` |  |
-| global.tenantServiceUrl | string | `""` | URL of api-authentication used by the other services; empty means http://api-authentication.<global.namespace>.svc.cluster.local:5000/api/v1 |
+| global.tenantServiceUrl | string | `""` | Default URL of api-authentication for the other services; empty means http://api-authentication.<global.namespace>.svc.cluster.local:5000/api/v1 |
 
 ## Values - apiAuthAntivirus
 | Key | Type | Default | Description |
@@ -91,6 +91,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthAntivirus.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthAntivirus.service.annotations | object | `{}` |  |
+| apiAuthAntivirus.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |
 
 ## Values - apiAuthentication
 | Key | Type | Default | Description |
@@ -157,6 +158,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthPdfConverter.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthPdfConverter.service.annotations | object | `{}` |  |
+| apiAuthPdfConverter.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |
 
 ## Values - apiFiles
 | Key | Type | Default | Description |
@@ -197,6 +199,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.resources.requests.cpu | string | `"25m"` |  |
 | apiFiles.resources.requests.memory | string | `"250Mi"` |  |
 | apiFiles.service.annotations | object | `{}` |  |
+| apiFiles.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |
 
 ## Values - apiGotenberg
 | Key | Type | Default | Description |
@@ -256,3 +259,4 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.resources.requests.cpu | string | `"25m"` |  |
 | apiOauth2Proxy.resources.requests.memory | string | `"100Mi"` |  |
 | apiOauth2Proxy.service.annotations | object | `{}` |  |
+| apiOauth2Proxy.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |
