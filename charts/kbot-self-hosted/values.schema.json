@@ -133,6 +133,9 @@
                 },
                 "tenantServiceUrl": {
                     "type": "string"
+                },
+                "clamavSocketHost": {
+                    "type": "string"
                 }
             }
         },
@@ -281,6 +284,12 @@
                             "type": "object"
                         }
                     }
+                },
+                "gotenbergServiceHost": {
+                    "type": "string"
+                },
+                "tenantServiceUrl": {
+                    "type": "string"
                 }
             }
         },
@@ -338,6 +347,17 @@
                         },
                         "ingressClassName": {
                             "type": "string"
+                        },
+                        "hostname": {
+                            "type": "string"
+                        },
+                        "tls": {
+                            "type": "object",
+                            "properties": {
+                                "secretName": {
+                                    "type": "string"
+                                }
+                            }
                         }
                     }
                 },
@@ -488,6 +508,23 @@
                         },
                         "host": {
                             "type": "string"
+                        },
+                        "hostname": {
+                            "type": "string"
+                        },
+                        "ingressClassName": {
+                            "type": "string"
+                        },
+                        "labels": {
+                            "type": "object"
+                        },
+                        "tls": {
+                            "type": "object",
+                            "properties": {
+                                "secretName": {
+                                    "type": "string"
+                                }
+                            }
                         }
                     }
                 },
@@ -587,6 +624,9 @@
                             "type": "object"
                         }
                     }
+                },
+                "tenantServiceUrl": {
+                    "type": "string"
                 }
             }
         },
@@ -821,6 +861,9 @@
                             "type": "object"
                         }
                     }
+                },
+                "tenantServiceUrl": {
+                    "type": "string"
                 }
             }
         },
