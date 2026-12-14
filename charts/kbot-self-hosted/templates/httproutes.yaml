@@ -11,6 +11,13 @@ Hostnames default to the service's ingress hostname.
   "api-auth-antivirus" .Values.apiAuthAntivirus
   "api-auth-pdf-converter" .Values.apiAuthPdfConverter
   "api-oauth2-proxy" .Values.apiOauth2Proxy }}
+{{- /* Port of each Service's apirest port, as the Ingress and Traefik IngressRoute use */}}
+{{- $ports := dict
+  "api-authentication" 5000
+  "api-files" 5000
+  "api-auth-antivirus" 80
+  "api-auth-pdf-converter" 5000
+  "api-oauth2-proxy" 80 }}
 {{- range $name, $svc := $services }}
 {{- $route := $svc.httpRoute | default dict }}
 {{- if and $svc.enabled $route.enabled }}
@@ -62,6 +69,6 @@ spec:
             value: {{ $ingress.path | default "/" }}
       backendRefs:
         - name: {{ $name }}
-          port: 5000
+          port: {{ get $ports $name }}
 {{- end }}
 {{- end }}
