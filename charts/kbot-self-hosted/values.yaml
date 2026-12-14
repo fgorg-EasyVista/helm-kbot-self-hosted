@@ -47,6 +47,12 @@ apiAuthAntivirus:
   service:
     annotations: {}
   tenantServiceUrl: ""
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
+    labels: {}
 apiAuthPdfConverter:
   autoscaling:
     enabled: true
@@ -89,6 +95,12 @@ apiAuthPdfConverter:
       memory: 300Mi
   service:
     annotations: {}
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
+    labels: {}
   tenantServiceUrl: ""
 apiAuthentication:
   autoscaling:
@@ -131,6 +143,12 @@ apiAuthentication:
       memory: 75Mi
   service:
     annotations: {}
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
+    labels: {}
 apiFiles:
   autoscaling:
     enabled: true
@@ -182,6 +200,12 @@ apiFiles:
       memory: 250Mi
   service:
     annotations: {}
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
+    labels: {}
   tenantServiceUrl: ""
 apiGotenberg:
   args:
@@ -257,4 +281,10 @@ apiOauth2Proxy:
       memory: 100Mi
   service:
     annotations: {}
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
+    labels: {}
   tenantServiceUrl: ""
