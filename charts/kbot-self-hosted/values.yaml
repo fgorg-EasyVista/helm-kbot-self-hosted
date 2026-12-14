@@ -3,8 +3,6 @@ global:
   namespace: kbot
   imageRegistry: konversoai.azurecr.io
   logLevel: "warning"
-  # URL of api-authentication used by the other services.
-  # Empty means http://api-authentication.<global.namespace>.svc.cluster.local:5000/api/v1
   tenantServiceUrl: ""
   # Image pull secret to use for registry authentication.
   # Alternatively, the value may be specified as an array of strings.
@@ -34,7 +32,6 @@ apiAuthAntivirus:
     annotations: {}
     labels: {}
     tls:
-      # Existing TLS secret in the release namespace. Empty means tls-api-auth-antivirus-prod-cert
       existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
@@ -49,7 +46,6 @@ apiAuthAntivirus:
       memory: "300Mi"
   service:
     annotations: {}
-  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
   tenantServiceUrl: ""
 apiAuthPdfConverter:
   autoscaling:
@@ -62,7 +58,6 @@ apiAuthPdfConverter:
   enabled: true
   extraAnnotations: {}
   extraLabels: {}
-  # Gotenberg URL without port. Empty means the api-gotenberg Service in global.namespace.
   gotenbergServiceHost: ""
   image:
     tag: v2026.10.3
@@ -75,7 +70,6 @@ apiAuthPdfConverter:
     annotations: {}
     labels: {}
     tls:
-      # Existing TLS secret in the release namespace. Empty means tls-api-auth-pdf-converter-prod-cert
       existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
@@ -95,7 +89,6 @@ apiAuthPdfConverter:
       memory: 300Mi
   service:
     annotations: {}
-  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
   tenantServiceUrl: ""
 apiAuthentication:
   autoscaling:
@@ -116,7 +109,6 @@ apiAuthentication:
     host: ""
     hostname: ""
     tls:
-      # Existing TLS secret in the release namespace. Empty means tls-api-authentication-prod-cert
       existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
@@ -163,7 +155,6 @@ apiFiles:
     annotations: {}
     labels: {}
     tls:
-      # Existing TLS secret in the release namespace. Empty means tls-api-files-prod-cert
       existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
@@ -191,7 +182,6 @@ apiFiles:
       memory: 250Mi
   service:
     annotations: {}
-  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
   tenantServiceUrl: ""
 apiGotenberg:
   args:
@@ -253,7 +243,6 @@ apiOauth2Proxy:
     annotations: {}
     labels: {}
     tls:
-      # Existing TLS secret in the release namespace. Empty means tls-api-oauth2-proxy-prod-cert
       existingSecret: ""
   nodeSelector: {}
   podExtraAnnotations: {}
@@ -268,5 +257,4 @@ apiOauth2Proxy:
       memory: 100Mi
   service:
     annotations: {}
-  # URL of api-authentication for this service. Empty means global.tenantServiceUrl.
   tenantServiceUrl: ""
