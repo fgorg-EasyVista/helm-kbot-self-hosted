@@ -1,5 +1,5 @@
 {{- if and .Values.apiAuthentication.enabled .Values.apiAuthentication.ingress.enabled }}
-{{- $hostname := .Values.apiAuthentication.ingress.hostname | default "" -}}
+{{- $hostname := .Values.apiAuthentication.ingress.hostname | default .Values.apiAuthentication.ingress.host | default "" -}}
 {{- if $hostname }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -35,6 +35,6 @@ spec:
   tls:
     - hosts:
       - {{ tpl $hostname $ }}
-      secretName: tls-api-authentication-prod-cert
+      secretName: {{ dig "tls" "existingSecret" "" .Values.apiAuthentication.ingress | default "tls-api-authentication-prod-cert" | quote }}
 {{- end }}
 {{- end }}

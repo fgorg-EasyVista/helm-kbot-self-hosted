@@ -61,6 +61,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | global.imageRegistry | string | `"konversoai.azurecr.io"` |  |
 | global.logLevel | string | `"warning"` |  |
 | global.namespace | string | `"kbot"` |  |
+| global.tenantServiceUrl | string | `""` | Default URL of api-authentication for the other services; empty means http://api-authentication.<global.namespace>.svc.cluster.local:5000/api/v1 |
 
 ## Values - apiAuthAntivirus
 | Key | Type | Default | Description |
@@ -82,7 +83,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.ingress.labels | object | `{}` |  |
 | apiAuthAntivirus.ingress.path | string | `"/"` |  |
 | apiAuthAntivirus.ingress.pathType | string | `"Prefix"` |  |
-| apiAuthAntivirus.ingress.tls.secretName | string | `""` |  |
+| apiAuthAntivirus.ingress.tls.existingSecret | string | `""` | Existing TLS secret in the release namespace; empty means tls-api-auth-antivirus-prod-cert |
 | apiAuthAntivirus.podExtraAnnotations | object | `{}` |  |
 | apiAuthAntivirus.podExtraLabels | object | `{}` |  |
 | apiAuthAntivirus.resources.limits.cpu | string | `"800m"` |  |
@@ -90,7 +91,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthAntivirus.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthAntivirus.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthAntivirus.service.annotations | object | `{}` |  |
-| apiAuthAntivirus.tenantServiceUrl | string | `""` |  |
+| apiAuthAntivirus.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |
 
 ## Values - apiAuthentication
 | Key | Type | Default | Description |
@@ -106,8 +107,10 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthentication.extraLabels | object | `{}` |  |
 | apiAuthentication.image.tag | string | `"7122aa0c"` |  |
 | apiAuthentication.ingress.enabled | bool | `true` |  |
-| apiAuthentication.ingress.host | string | `""` |  |
+| apiAuthentication.ingress.host | string | `""` | Older name of ingress.hostname, used when hostname is empty |
+| apiAuthentication.ingress.hostname | string | `""` | Host of the Ingress; no Ingress is rendered when both are empty |
 | apiAuthentication.ingress.ingressClassName | string | `""` |  |
+| apiAuthentication.ingress.tls.existingSecret | string | `""` | Existing TLS secret in the release namespace; empty means tls-api-authentication-prod-cert |
 | apiAuthentication.podExtraAnnotations | object | `{}` |  |
 | apiAuthentication.podExtraLabels | object | `{}` |  |
 | apiAuthentication.postgres.dbName | string | `""` |  |
@@ -134,6 +137,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.enabled | bool | `true` |  |
 | apiAuthPdfConverter.extraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.extraLabels | object | `{}` |  |
+| apiAuthPdfConverter.gotenbergServiceHost | string | `""` | Gotenberg URL without port; empty means the api-gotenberg Service in global.namespace |
 | apiAuthPdfConverter.image.tag | string | `"35a2731b"` |  |
 | apiAuthPdfConverter.ingress.annotations | object | `{}` |  |
 | apiAuthPdfConverter.ingress.enabled | bool | `true` |  |
@@ -142,7 +146,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.ingress.labels | object | `{}` |  |
 | apiAuthPdfConverter.ingress.path | string | `"/"` |  |
 | apiAuthPdfConverter.ingress.pathType | string | `"Prefix"` |  |
-| apiAuthPdfConverter.ingress.tls.secretName | string | `""` |  |
+| apiAuthPdfConverter.ingress.tls.existingSecret | string | `""` | Existing TLS secret in the release namespace; empty means tls-api-auth-pdf-converter-prod-cert |
 | apiAuthPdfConverter.podExtraAnnotations | object | `{}` |  |
 | apiAuthPdfConverter.podExtraLabels | object | `{}` |  |
 | apiAuthPdfConverter.pvc.enabled | bool | `true` |  |
@@ -154,6 +158,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiAuthPdfConverter.resources.requests.cpu | string | `"25m"` |  |
 | apiAuthPdfConverter.resources.requests.memory | string | `"300Mi"` |  |
 | apiAuthPdfConverter.service.annotations | object | `{}` |  |
+| apiAuthPdfConverter.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |
 
 ## Values - apiFiles
 | Key | Type | Default | Description |
@@ -172,13 +177,17 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.image.tag | string | `"0081b9a5"` |  |
 | apiFiles.ingress.annotations | object | `{}` |  |
 | apiFiles.ingress.enabled | bool | `true` |  |
-| apiFiles.ingress.host | string | `""` |  |
+| apiFiles.ingress.host | string | `""` | Older name of ingress.hostname, used when hostname is empty |
+| apiFiles.ingress.hostname | string | `""` | Host of the Ingress; no Ingress is rendered when both are empty |
+| apiFiles.ingress.ingressClassName | string | `""` |  |
+| apiFiles.ingress.labels | object | `{}` |  |
+| apiFiles.ingress.tls.existingSecret | string | `""` | Existing TLS secret in the release namespace; empty means tls-api-files-prod-cert |
 | apiFiles.podExtraAnnotations | object | `{}` |  |
 | apiFiles.podExtraLabels | object | `{}` |  |
 | apiFiles.postgres.dbName | string | `""` |  |
 | apiFiles.postgres.host | string | `""` |  |
-| apiFiles.postgres.password.secretKey | string | `""` |  |
-| apiFiles.postgres.password.secretName | string | `""` |  |
+| apiFiles.postgres.password.secretKey | string | `"psql-kbot-password"` |  |
+| apiFiles.postgres.password.secretName | string | `"kbot-secrets"` |  |
 | apiFiles.postgres.port | string | `"5432"` |  |
 | apiFiles.postgres.user | string | `""` |  |
 | apiFiles.pvc.enabled | bool | `true` |  |
@@ -190,6 +199,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiFiles.resources.requests.cpu | string | `"25m"` |  |
 | apiFiles.resources.requests.memory | string | `"250Mi"` |  |
 | apiFiles.service.annotations | object | `{}` |  |
+| apiFiles.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |
 
 ## Values - apiGotenberg
 | Key | Type | Default | Description |
@@ -241,7 +251,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.ingress.labels | object | `{}` |  |
 | apiOauth2Proxy.ingress.path | string | `"/"` |  |
 | apiOauth2Proxy.ingress.pathType | string | `"Prefix"` |  |
-| apiOauth2Proxy.ingress.tls.secretName | string | `""` |  |
+| apiOauth2Proxy.ingress.tls.existingSecret | string | `""` | Existing TLS secret in the release namespace; empty means tls-api-oauth2-proxy-prod-cert |
 | apiOauth2Proxy.podExtraAnnotations | object | `{}` |  |
 | apiOauth2Proxy.podExtraLabels | object | `{}` |  |
 | apiOauth2Proxy.resources.limits.cpu | string | `"75m"` |  |
@@ -249,3 +259,4 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiOauth2Proxy.resources.requests.cpu | string | `"25m"` |  |
 | apiOauth2Proxy.resources.requests.memory | string | `"100Mi"` |  |
 | apiOauth2Proxy.service.annotations | object | `{}` |  |
+| apiOauth2Proxy.tenantServiceUrl | string | `""` | URL of api-authentication for this service; empty means global.tenantServiceUrl |

@@ -1,5 +1,5 @@
 {{- if and .Values.apiFiles.enabled .Values.apiFiles.ingress.enabled }}
-{{- $hostname := .Values.apiFiles.ingress.hostname | default "" -}}
+{{- $hostname := .Values.apiFiles.ingress.hostname | default .Values.apiFiles.ingress.host | default "" -}}
 {{- if $hostname }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -42,7 +42,7 @@ spec:
   tls:
     - hosts:
       - {{ $hostname }}
-      secretName: tls-api-files-prod-cert
+      secretName: {{ dig "tls" "existingSecret" "" .Values.apiFiles.ingress | default "tls-api-files-prod-cert" | quote }}
 {{- end }}
 {{- end }}
 
