@@ -227,6 +227,7 @@ apiGotenberg:
     cpuThreshold: "60"
     cooldownPeriod: 300
     pollingInterval: 5
+    trigger: queue
   enabled: true
   extraAnnotations: {}
   extraLabels: {}

@@ -254,6 +254,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiGotenberg.autoscaling.maxReplicas | int | `5` |  |
 | apiGotenberg.autoscaling.minReplicas | int | `1` |  |
 | apiGotenberg.autoscaling.pollingInterval | int | `30` |  |
+| apiGotenberg.autoscaling.trigger | string | `"queue"` | queue: LibreOffice queue size from /prometheus/metrics (KEDA scrapes the pods); cpu: CPU utilization against cpuThreshold |
 | apiGotenberg.enabled | bool | `true` |  |
 | apiGotenberg.extraAnnotations | object | `{}` |  |
 | apiGotenberg.extraLabels | object | `{}` |  |

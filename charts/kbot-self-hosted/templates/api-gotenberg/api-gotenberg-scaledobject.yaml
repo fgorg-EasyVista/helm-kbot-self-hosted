@@ -15,6 +15,13 @@ spec:
   maxReplicaCount: {{ .Values.apiGotenberg.autoscaling.maxReplicas }}
   pollingInterval: {{ .Values.apiGotenberg.autoscaling.pollingInterval }}
   triggers:
+  {{- if eq (.Values.apiGotenberg.autoscaling.trigger | default "queue") "cpu" }}
+  - type: cpu
+    metricType: Utilization
+    metadata:
+      value: {{ .Values.apiGotenberg.autoscaling.cpuThreshold | quote }}
+      containerName: "api-gotenberg"
+  {{- else }}
   - type: metrics-api
     metricType: Value
     metadata:
@@ -25,5 +32,6 @@ spec:
       aggregationType: "max"
       targetValue: "2"
       activationTargetValue: "2"
+  {{- end }}
 {{- end }}
 

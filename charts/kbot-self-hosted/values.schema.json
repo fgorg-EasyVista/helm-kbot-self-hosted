@@ -739,6 +739,13 @@
                         },
                         "pollingInterval": {
                             "type": "integer"
+                        },
+                        "trigger": {
+                            "type": "string",
+                            "enum": [
+                                "queue",
+                                "cpu"
+                            ]
                         }
                     }
                 },
