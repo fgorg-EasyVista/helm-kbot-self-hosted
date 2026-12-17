@@ -231,6 +231,7 @@ apiGotenberg:
   extraAnnotations: {}
   extraLabels: {}
   image:
+    repository: gotenberg/gotenberg
     tag: "8.38.1"
   nodeSelector: {}
   podExtraAnnotations: {}

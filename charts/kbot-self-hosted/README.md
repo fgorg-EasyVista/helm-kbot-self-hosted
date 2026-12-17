@@ -257,6 +257,7 @@ For more information, please refer to the [kbot official docs](https://support.k
 | apiGotenberg.enabled | bool | `true` |  |
 | apiGotenberg.extraAnnotations | object | `{}` |  |
 | apiGotenberg.extraLabels | object | `{}` |  |
+| apiGotenberg.image.repository | string | `"gotenberg/gotenberg"` | Image without tag; set a fully qualified name where short names are rejected |
 | apiGotenberg.image.tag | float | `8.21` |  |
 | apiGotenberg.podExtraAnnotations | object | `{}` |  |
 | apiGotenberg.podExtraLabels | object | `{}` |  |

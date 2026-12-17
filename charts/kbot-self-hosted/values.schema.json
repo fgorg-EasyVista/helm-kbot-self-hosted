@@ -754,6 +754,9 @@
                 "image": {
                     "type": "object",
                     "properties": {
+                        "repository": {
+                            "type": "string"
+                        },
                         "tag": {
                             "type": "string"
                         }
