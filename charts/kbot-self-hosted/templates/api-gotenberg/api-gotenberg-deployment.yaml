@@ -56,7 +56,7 @@ spec:
           {{- range .Values.apiGotenberg.args }}
           - {{ . }}
           {{- end }}
-          image: gotenberg/gotenberg:{{ .Values.apiGotenberg.image.tag }}
+          image: {{ .Values.apiGotenberg.image.repository | default "gotenberg/gotenberg" }}:{{ .Values.apiGotenberg.image.tag }}
           name: api-gotenberg
           resources:
             {{- toYaml .Values.apiGotenberg.resources | nindent 12 }}
