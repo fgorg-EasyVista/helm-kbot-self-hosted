@@ -231,9 +231,6 @@ apiGotenberg:
   extraAnnotations: {}
   extraLabels: {}
   image:
-    # Image without tag. Set a fully qualified name (docker.io/gotenberg/gotenberg)
-    # where the container runtime rejects short names, e.g. CRI-O with
-    # short-name-mode enforcing, or to pull through a mirror.
     repository: gotenberg/gotenberg
     tag: "8.38.1"
   nodeSelector: {}
